@@ -1,6 +1,5 @@
 package com.icbank.icbank.limit;
 
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -17,7 +16,6 @@ public class AccountLimit {
     @Column(name = "account_id")
     private Long accountId;
 
-
     @Column(name = "daily_transfer_limit", nullable = false, precision = 12, scale = 2)
     private BigDecimal dailyLimit;
 
@@ -29,8 +27,7 @@ public class AccountLimit {
 
     public AccountLimit(Long accountId, BigDecimal dailyLimit) {
         if (accountId == null) {
-            throw new IllegalArgumentException("Account id can not be null");
-
+            throw new IllegalArgumentException("Account id cannot be null");
         }
 
         this.accountId = accountId;
@@ -44,9 +41,7 @@ public class AccountLimit {
 
         this.dailyLimit = newLimit;
         this.updatedAt = OffsetDateTime.now();
-
     }
-
 
     public Long getAccountId() {
         return accountId;

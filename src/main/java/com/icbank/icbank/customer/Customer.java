@@ -1,6 +1,11 @@
 package com.icbank.icbank.customer;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.time.LocalDate;
 
@@ -24,18 +29,31 @@ public class Customer {
     @Column(name = "date_of_birth", nullable = false)
     private LocalDate dateOfBirth;
 
-    protected Customer() {}
+    protected Customer() {
+    }
 
     public Customer(String fullName, String email, String phoneNumber, LocalDate dateOfBirth) {
-        if (fullName == null) throw new IllegalArgumentException("Full name cannot be null");
-        if (email == null) throw new IllegalArgumentException("Email cannot be null");
-        if (phoneNumber == null) throw new IllegalArgumentException("Phone number cannot be null");
-        if (dateOfBirth == null) throw new IllegalArgumentException("Date of birth cannot be null");
-
-        if (fullName.isBlank()) throw new IllegalArgumentException("Full name cannot be blank");
-        if (email.isBlank()) throw new IllegalArgumentException("Email cannot be blank");
-        if (phoneNumber.isBlank()) throw new IllegalArgumentException("Phone number cannot be blank");
-
+        if (fullName == null) {
+            throw new IllegalArgumentException("Full name cannot be null");
+        }
+        if (email == null) {
+            throw new IllegalArgumentException("Email cannot be null");
+        }
+        if (phoneNumber == null) {
+            throw new IllegalArgumentException("Phone number cannot be null");
+        }
+        if (dateOfBirth == null) {
+            throw new IllegalArgumentException("Date of birth cannot be null");
+        }
+        if (fullName.isBlank()) {
+            throw new IllegalArgumentException("Full name cannot be blank");
+        }
+        if (email.isBlank()) {
+            throw new IllegalArgumentException("Email cannot be blank");
+        }
+        if (phoneNumber.isBlank()) {
+            throw new IllegalArgumentException("Phone number cannot be blank");
+        }
         if (dateOfBirth.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("Date of birth cannot be in the future");
         }

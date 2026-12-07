@@ -2,15 +2,25 @@ package com.icbank.icbank.ledger;
 
 import com.icbank.icbank.account.Account;
 import com.icbank.icbank.transfer.Transfer;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
 @Entity
 @Table(name = "ledger_entries")
-
 public class LedgerEntry {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -18,7 +28,6 @@ public class LedgerEntry {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "transfer_id", nullable = false)
     private Transfer transfer;
-
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "account_id", nullable = false)
@@ -39,18 +48,17 @@ public class LedgerEntry {
 
     public LedgerEntry(Transfer transfer, Account account, Direction direction, BigDecimal amount) {
         if (transfer == null) {
-            throw new IllegalArgumentException("Transfer  can not be null");
+            throw new IllegalArgumentException("Transfer cannot be null");
         }
         if (account == null) {
-            throw new IllegalArgumentException("Account  can not be null");
+            throw new IllegalArgumentException("Account cannot be null");
         }
         if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Amount must be greater than zero");
         }
         if (direction == null) {
-            throw new IllegalArgumentException("direction can not be null");
+            throw new IllegalArgumentException("Direction cannot be null");
         }
-
 
         this.transfer = transfer;
         this.account = account;
