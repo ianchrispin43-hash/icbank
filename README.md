@@ -18,7 +18,7 @@ The main idea: the database should refuse bad data on its own. If my Java code h
 
 **Constraints in the database.** Balances can't go below zero, amounts must be positive, and you can't transfer to the same account. These are `CHECK`, `UNIQUE` and foreign-key constraints, not just `if` statements in the service layer.
 
-**Double-entry ledger.** Each transfer writes one `DEBIT` and one `CREDIT` row to `ledger_entries`. A unique constraint on `(transfer_id, direction)` means there can't be two of either, so debits should always equal credits.
+**Double-entry ledger.** Each transfer writes one `DEBIT` and one `CREDIT` row to `ledger`. A unique constraint on `(transfer_id, direction)` means there can't be two of either, so debits should always equal credits.
 
 **Idempotency keys.** A client can send an idempotency key with a transfer. It's `UNIQUE`, so if the same request is retried, the second insert fails instead of moving money twice.
 
@@ -32,7 +32,7 @@ The main idea: the database should refuse bad data on its own. If my Java code h
 | `accounts` | Customer accounts | unique account number, `balance >= 0` |
 | `transactions` | Deposits and withdrawals | `amount > 0`, type is `DEPOSIT` or `WITHDRAWAL` |
 | `transfers` | Account-to-account transfers | `amount > 0`, sender ≠ receiver, unique idempotency key |
-| `ledger_entries` | Debit/credit rows per transfer | one `DEBIT` and one `CREDIT` per transfer |
+| `ledger` | Debit/credit rows per transfer | one `DEBIT` and one `CREDIT` per transfer |
 | `account_limits` | Daily transfer limit | one per account, `limit > 0` |
 | `beneficiaries` | Saved recipients | no duplicate account or nickname per customer |
 | `audit_logs` | Security events | outcome is `SUCCESS` or `FAILURE`, details in JSONB |
